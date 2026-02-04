@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K3, Will You?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 60px; 
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            order: 1; 
+        }
+
+        #noBtn {
+            background-color: #888;
+            color: white;
+            order: 2;
+            transition: all 0.2s ease;
+            white-space: nowrap; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="mainGif" src="https://media.tenor.com/z3CNbYIb7wsAAAAi/tkthao219-bubududu.gif" alt="Bubu Dudu">
+        
+        <h1>K3, will you be my valentine? 🌹</h1>
+
+        <div class="btn-wrapper">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const phrases = [
+            "Whyy, nooo? 🥺",
+            "Comeeonnnn, k2 is the cutest!",
+            "Think again! 🧸",
+            "Pwetty please?",
+            "k2 will be sad...",
+            "But... but... 🍫?",
+            "Are you sure??",
+	    "My heart... it's breaking... 💔",
+	    "Error 404: 'No' button not found!",
+	    "Is it my breath? I'll brush!",
+	    "What if I give you unlimited snacks? 🍕",
+	    "Are you doing this for the plot? 📖",
+	    "I have a ring in my pocket! (No I don't, but click Yes) 💍",
+        ];
+        let phraseIndex = 0;
+	let yesSize = 1.1; // Starting scale
+        function moveButton() {
+   
+    noBtn.style.position = 'fixed';
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+
+    
+    noBtn.innerText = phrases[phraseIndex];
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+
+    
+    const yesBtn = document.getElementById('yesBtn');
+    yesSize += 0.15; // Grows by 15% each time
+    yesBtn.style.transform = `scale(${yesSize})`;
+}
+
+        const happyGifs = [
+    "https://media.tenor.com/M-3rzbe03eAAAAAj/dudu-wearing-glasses-standing.gif",
+    "https://media.tenor.com/PAaBQ6NZVOoAAAAj/bubu-dudu-sseeyall.gif",
+    "https://media.tenor.com/nyldlvA52xYAAAAi/dudu-dance.gif",
+    "https://media.tenor.com/vBoYS8mLCckAAAAm/rere-ree.webp",
+"https://media.tenor.com/BwMLjkJcwmYAAAAm/bubu-dudu-sseeyall.webp"
+];
+
+function celebrate() {
+    
+    document.body.innerHTML = `
+        <div class="container">
+            <img id="loopGif" src="${happyGifs[0]}" alt="Celebration GIF">
+            <h1 style="color: #ff4d6d;">Yay! Best Valentine ever! ❤️</h1>
+            <p>I knew you'd say yes! 😉</p>
+        </div>
+    `;
+
+    
+    let currentGifIndex = 0;
+    const gifElement = document.getElementById('loopGif');
+
+    setInterval(() => {
+        currentGifIndex = (currentGifIndex + 1) % happyGifs.length;
+        gifElement.src = happyGifs[currentGifIndex];
+    }, 2000);
+}
+    </script>
+</body>
+</html>
